@@ -8,3 +8,5 @@
 services/redis_data
 temp_shared/
 .venv/
+data/
+__pycache__/
