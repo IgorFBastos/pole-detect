@@ -1,0 +1,10 @@
+.env
+**/build
+**/runs
+**.tif
+**/tmp
+**/tempo
+**/*.log
+services/redis_data
+temp_shared/
+.venv/
