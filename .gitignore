@@ -10,3 +10,6 @@ temp_shared/
 .venv/
 data/
 __pycache__/
+gradients/
+versions/
+mascara/

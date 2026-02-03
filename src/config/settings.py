@@ -48,11 +48,29 @@ class MorphologicalAnalysisConfig:
     rescue_max_area = 3.0
     
     # Parâmetros de Score
-    ideal_area = 0.8           # Referência para nota máxima
+    ideal_area = 1.0          # Referência para nota máxima
 
+class NeighborConfig:
+    
+    filename_output = "neighbor_analysis.gpkg"
+    # Raio de busca (em metros). 
+    # Se tiver alguém a menos de 5m, é suspeito. 
+    # Um poste nunca fica a 5m do outro (geralmente é 30m+).
+    search_radius = 10.0 
+    
+    # Fator de Decaimento (Sigma)
+    # Controla o quão rápido a nota cai se tiver vizinhos.
+    decay_factor = 0.5 
+    
+    # Pesos Finais do Score Global
+    # Agora temos 3 juízes: Forma, Área e Isolamento
+    weight_shape = 0.40  # 40%
+    weight_area = 0.30   # 30%
+    weight_iso = 0.30    # 30% (Isolamento)
 
 GEO_CONFIG = GeometryConfig()
 LINE_CONFIG = CenterlineConfig()
 GRAD_CONFIG = GradientConfig()
 MASK_POLINOMIAL_EXTRACTOR_CONFIG = MaskPolinomialExtractorConfig()
 MORPHOLOGICAL_ANALYSIS_CONFIG = MorphologicalAnalysisConfig()
+NEIGHBOR_ANALYSIS_CONFIG = NeighborConfig()
