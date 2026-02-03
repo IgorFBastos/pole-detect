@@ -86,39 +86,37 @@ def main():
     try:
         # ------------ Geração do gradiente funcional ------------
 
-        # # step 1: mask_generator...
-        # logger.info("[1/4] Gerando Polígono...")
-        # polygon = PolygonGenerator(GEO_CONFIG)
-        # polygon_path = polygon.generate_polygon(args.orto, args.output)
+        # step 1: mask_generator...
+        logger.info("[1/4] Gerando Polígono...")
+        polygon = PolygonGenerator(GEO_CONFIG)
+        polygon_path = polygon.generate_polygon(args.orto, args.output)
 
-        # # step 2: centerline...
-        # logger.info("[2/4] Gerando Linha Central...")
-        # centerline = CenterlineExtractor(LINE_CONFIG)
-        # centerline_path = centerline.generate_centerline(polygon_path, args.output)
+        # step 2: centerline...
+        logger.info("[2/4] Gerando Linha Central...")
+        centerline = CenterlineExtractor(LINE_CONFIG)
+        centerline_path = centerline.generate_centerline(polygon_path, args.output)
 
-        # # step 3: gradient...
-        # logger.info("[3/4] Gerando Gradiente...")
-        # gradient = GradientBuilder(GRAD_CONFIG)
-        # gradient_path = gradient.build_gradient(
-        #     args.orto, polygon_path, centerline_path, args.output
-        # )
+        # step 3: gradient...
+        logger.info("[3/4] Gerando Gradiente...")
+        gradient = GradientBuilder(GRAD_CONFIG)
+        gradient_path = gradient.build_gradient(
+            args.orto, polygon_path, centerline_path, args.output
+        )
 
-        # # step 4: extração de candidatos
-        # logger.info("[4/4] Aplicando mascara no polinomial...")
-        # extractor = MaskPolinomialExtractor()
-        # mask_path = extractor.generate_mask(args.polinomial, args.output)
+        # step 4: extração de candidatos
+        logger.info("[4/4] Aplicando mascara no polinomial...")
+        extractor = MaskPolinomialExtractor()
+        mask_path = extractor.generate_mask(args.polinomial, args.output)
         
-        # mask_path = '/home/igor/global/G3/scripts/pole-detect-v2/data/processed/odm_orthophoto_mask.tif'
+        mask_path = '/home/igor/global/G3/scripts/pole-detect-v2/data/processed/odm_orthophoto_mask.tif'
         
         # step 5: filtragem e exportação (Validação e Vetorização)
-        # logger.info("[5/5] reduzindo a mascara a poligonos e aplicando uma analise morfologica...")
-        # morphological_analysis = MorphologicalAnalysis()
-        # morphological_path = morphological_analysis.process(
-        #     mask_path=mask_path, 
-        #     output_dir=args.output,
-        # )
-        
-        morphological_path = '/home/igor/global/G3/scripts/pole-detect-v2/data/processed/morphological_analysis.gpkg'
+        logger.info("[5/5] reduzindo a mascara a poligonos e aplicando uma analise morfologica...")
+        morphological_analysis = MorphologicalAnalysis()
+        morphological_path = morphological_analysis.process(
+            mask_path=mask_path, 
+            output_dir=args.output,
+        )
         
         #  step 6: analise de vizinhança
         logger.info("[6/6] analisando a vizinhança dos objetos detectados...")
